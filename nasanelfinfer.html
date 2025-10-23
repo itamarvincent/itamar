@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nasanel Finfer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Monoton&display=swap');
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(270deg, #ff00ff, #00ffff, #ff9900, #00ff99);
+      background-size: 800% 800%;
+      animation: bgShift 15s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-family: 'Monoton', cursive;
+      font-size: 6rem;
+      color: #fff;
+      text-shadow: 
+        0 0 5px #fff,
+        0 0 10px #ff00de,
+        0 0 20px #ff00de,
+        0 0 40px #ff00de,
+        0 0 80px #ff00de;
+      animation: pulse 2s infinite alternate;
+      letter-spacing: 0.2em;
+    }
+
+    span {
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    span:nth-child(odd) {
+      animation-delay: 0.2s;
+    }
+    span:nth-child(even) {
+      animation-delay: 0.6s;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+
+    /* Particle sparks */
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fly 5s linear infinite;
+    }
+
+    @keyframes fly {
+      0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) translateX(50vw);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    <span>N</span><span>a</span><span>s</span><span>a</span><span>n</span><span>e</span><span>l</span>
+    &nbsp;
+    <span>F</span><span>i</span><span>n</span><span>f</span><span>e</span><span>r</span>
+  </h1>
+
+  <!-- Add particles -->
+  <script>
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (3 + Math.random() * 4) + 's';
+      p.style.animationDelay = (Math.random() * 5) + 's';
+      document.body.appendChild(p);
+    }
+  </script>
+</body>
+</html>
